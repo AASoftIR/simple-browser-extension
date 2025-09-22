@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>Space Home</title>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<!-- SVG background (stars) -->
+		<svg
+			id="space"
+			preserveAspectRatio="xMidYMid slice"
+			xmlns="http://www.w3.org/2000/svg"
+		></svg>
+
+		<!-- Overlay UI -->
+		<main class="overlay">
+			<header>
+				<h1 id="greeting">Welcome</h1>
+				<p id="subtitle" class="sub">A minimal home screen — search with DuckDuckGo</p>
+			</header>
+
+			<form id="search-form" role="search" autocomplete="off">
+				<input
+					id="search"
+					name="q"
+					type="search"
+					placeholder="Search DuckDuckGo (press Enter)"
+				/>
+			</form>
+
+			<footer class="small">
+				<button id="change-name" title="Change name">Change name</button>
+			</footer>
+		</main>
+
+		<!-- First-run modal (set your name once) -->
+		<div id="name-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="name-title">
+			<div class="modal-card">
+				<h2 id="name-title">What should I call you?</h2>
+				<form id="name-form" autocomplete="off">
+					<input id="name-input" type="text" inputmode="text" placeholder="Your name" maxlength="32" />
+					<div class="row">
+						<button type="submit" class="primary">Save</button>
+						<button type="button" id="name-cancel">Skip</button>
+					</div>
+				</form>
+				<p class="hint small">You can change this anytime using the “Change name” button.</p>
+			</div>
+		</div>
+
+		<script src="script.js"></script>
+	</body>
+</html>
